@@ -123,27 +123,37 @@ sudo apt -y install mtools freerdp2-x11
 sudo apt -y install p7zip-full p7zip-rar rar unrar
 
 # Navegadores e Ferramentas de Acesso Remoto
-sudo apt -y install chromium-browser anydesk rustdesk
+sudo apt -y install chromium-browser rustdesk # anydesk (Retirado, terá que instalar a versão antiga, 6, manualmente)
 sudo DEBIAN_FRONTEND=noninteractive apt-get install -y teamviewer -o Dpkg::Options::="--force-confold"
 
 # Utilitários de Interface e Nautilus
 # - dconf-editor: Configurações avançadas de GNOME
 # - meld: ferramenta gr�fica para diff e merge de arquivos
 # - nautilus-admin: Abrir pastas como root pelo gerenciador de arquivos
-sudo apt -y install dconf-editor nautilus-admin nautilus-image-converter python3-nautilus gtkhash meld
+sudo apt -y install dconf-editor python3-nautilus gtkhash meld
+# Retirado: nautilus-admin nautilus-image-converter
+
+# --- VSCode/VSCodium ---
 
 # Instalação VSCode e restauração de backup de extensões
 sudo apt -y install code
-# mkdir -p "$HOME/.config/Code/User"
-#curl -JLk -o /tmp/vscode_backup.tar.gz "https://github.com/elppans/vscodeum/raw/refs/heads/main/vscode_backup/vscode_backup_20250226_170128.tar.gz"
-#tar -xzf /tmp/vscode_backup.tar.gz -C "$HOME"/.config/Code/User/
+# Instalação VSCodium e restauração de backup de extensões
+# sudo apt -y install codium
+
+# Backup de extensões e configurações
+# mkdir -p "$HOME/.config/VSCodium/User"
+# curl -JLk -o /tmp/vscodium_backup.tar.gz "https://github.com/elppans/vscodeum/raw/refs/heads/main/vscodium_backup/vscodium_backup_20250226_170128.tar.gz"
+# tar -xzf /tmp/vscodium_backup.tar.gz -C "$HOME"/.config/VSCodium/User/
+
 # Instala extensões listadas no backup
-#xargs -L 1 code --install-extension < "$HOME/.config/Code/User/extensions_list.txt"
+# xargs -L 1 codium --install-extension < "$HOME/.config/VSCodium/User/extensions_list.txt"
 curl -JLk -o /usr/local/bin/vscodeum-extensions "https://raw.githubusercontent.com/elppans/vscodeum/refs/heads/main/usr/local/bin/vscodeum-extensions"
 sudo chmod +x /usr/local/bin/vscodeum-extensions
+# curl -JLk -o /tmp/vscodium_extensions.txt "https://raw.githubusercontent.com/elppans/vscodeum-ext/refs/heads/main/vscodium_extensions.txt"
+# /usr/local/bin/vscodeum-extensions import /tmp/vscodium_extensions.txt
 
 # Gerenciador de banco de dados
-# sudo apt -y install dbeaver-ce # Movido para sessão Flatpak
+sudo apt -y install dbeaver-ce # Retornado. esta versão está melhor que o do Flatpak
 
 # VPN openFortiGUI
 sudo apt -y install openfortigui
@@ -160,8 +170,8 @@ sudo apt -y install flatpak
 sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 sudo flatpak install -y flathub com.rtosta.zapzap
 sudo flatpak install -y flathub com.github.marktext.marktext
-sudo flatpak install -y flathub org.kde.kate
-sudo flatpak install -y flathub io.dbeaver.DBeaverCommunity
+# sudo flatpak install -y flathub org.kde.kate # Com VSCode, o Kate não é mais necessário
+# sudo flatpak install -y flathub io.dbeaver.DBeaverCommunity # Versão apt é melhor
 
 # --- INSTALAÇÃO DO WINE VIA FLATPAK ---
 
@@ -189,28 +199,28 @@ echo "Aplicando customizações de usuário..."
 
 # Modelos de arquivos (Templates para o menu 'Novo Documento')
 git clone https://github.com/elppans/ubuntu_file_templates.git /tmp/ubuntu_file_templates
-cp -a /tmp/ubuntu_file_templates/* "$(xdg-user-dir TEMPLATES)"
+cp -a /tmp/ubuntu_file_templates/. "$(xdg-user-dir TEMPLATES)"
 
 # Action Scripts para conversão de imagens
-git clone https://github.com/elppans/el-images.git /tmp/imagens
-cd /tmp/imagens
-./install.sh
+#git clone https://github.com/elppans/el-images.git /tmp/imagens
+#cd /tmp/imagens
+#./install.sh
 
-# Actions for Nautilus (Menu de contexto personalizado)
-cd /tmp && git clone https://github.com/elppans/actions-for-nautilus.git
-cd actions-for-nautilus && sudo make install_global
-mkdir -p "$HOME"/.local/share/actions-for-nautilus "$HOME"/.local/share/applications
-cp -rf /usr/share/actions-for-nautilus-configurator/sample-config.json "$HOME"/.local/share/actions-for-nautilus/config.json
-cp -rf /usr/share/applications/actions-for-nautilus-configurator.desktop "$HOME"/.local/share/applications
-echo "NoDisplay=true" >> ~/.local/share/applications/actions-for-nautilus-configurator.desktop
-nautilus -q
+# Actions for Nautilus (Menu de contexto personalizado) 	=	 RETIRADO, NÃO USO MAIS
+# cd /tmp && git clone https://github.com/elppans/actions-for-nautilus.git
+# cd actions-for-nautilus && sudo make install_global
+# mkdir -p "$HOME"/.local/share/actions-for-nautilus "$HOME"/.local/share/applications
+# cp -rf /usr/share/actions-for-nautilus-configurator/sample-config.json "$HOME"/.local/share/actions-for-nautilus/config.json
+# cp -rf /usr/share/applications/actions-for-nautilus-configurator.desktop "$HOME"/.local/share/applications
+# echo "NoDisplay=true" >> ~/.local/share/applications/actions-for-nautilus-configurator.desktop
+# nautilus -q
 
 # Ajustes de configurações via dconf
 
 # Configurações do Nautilus
 # Ativa a opção para mostrar a criação de links e exclusão permanente no Nautilus
 dconf write /org/gnome/nautilus/preferences/show-create-link true
-# dconf write /org/gnome/nautilus/preferences/show-delete-permanently true
+# dconf write /org/gnome/nautilus/preferences/show-delete-permanently true = RETIRADO/DESATIVADO
 
 # Ajustes de configurações via gsettings
 
@@ -253,3 +263,11 @@ echo -e '\n\n'
 for i in $(seq 5 -1 1) ; do echo -ne "Concluído! O sistema será reiniciado em $i Segundos.\r" ; sleep 1 ; done
 echo
 sudo reboot
+
+
+# USAR ESTES
+# https://github.com/elppans/archlinux-meta/blob/main/custom/git_nautilus-scripts.sh
+# https://github.com/elppans/archlinux-meta/blob/main/custom/git_templates.sh
+# https://raw.githubusercontent.com/elppans/nautilus-baobab/refs/heads/main/usr/share/nautilus-python/extensions/nautilus-baobab.py
+# https://github.com/elppans/vscodeum
+
