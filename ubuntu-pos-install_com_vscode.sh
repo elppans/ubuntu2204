@@ -161,6 +161,18 @@ sudo apt -y install openfortigui
 # Editor de texto kate
 # sudo apt -y install kate # Movido para sessão Flatpak
 
+# Suporte a VPN via Network Manager
+sudo apt -y install network-manager-fortisslvpn-gnome \
+network-manager-gnome \
+network-manager-iodine-gnome \
+network-manager-l2tp-gnome \
+network-manager-openconnect-gnome \
+network-manager-openvpn-gnome \
+network-manager-pptp-gnome \
+network-manager-ssh-gnome \
+network-manager-sstp-gnome \
+network-manager-vpnc-gnome
+
 # [ETAPA 4] - Flatpak e Snap
 # ------------------------------------------------------------------------------
 echo "Configurando Flatpak e Snap..."
