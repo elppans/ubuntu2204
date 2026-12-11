@@ -10,6 +10,9 @@ if [ "$(id -u)" -eq 0 ]; then
     exit 1
 fi
 
+# Silenciar os avisos do Python
+export PYTHONWARNINGS=ignore
+
 # Lock file - Evita execução duplicada
 LOCKFILE="/tmp/pos_install.lock"
 if [ -e "$LOCKFILE" ]; then
@@ -49,9 +52,6 @@ gpgconf --launch gpg-agent
 # Ajustes de sistema: Desativar avisos de upgrade e limpar referências de CD-ROM
 sudo sed -i 's/^Prompt=.*/Prompt=never/' /etc/update-manager/release-upgrades
 sudo sed -i.bak '/^deb cdrom:/s/^/#/' /etc/apt/sources.list
-
-# Silenciar os avisos do Python no APT
-echo 'PythonWarnings "ignore"' | sudo tee /etc/apt/apt.conf.d/99silence-python-warnings
 
 # [ETAPA 2] - Adicionando Repositórios Externos (Chaves GPG e Listas)
 # ------------------------------------------------------------------------------
