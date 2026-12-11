@@ -183,8 +183,8 @@ sudo flatpak install flathub org.winehq.Wine//wow64-25.08 -y
 # Exige que o sistema tenha bibliotecas de 32 bits instaladas para rodar programas Windows de 32 bits.
 # flatpak install flathub org.winehq.Wine//stable-25.08 -y
 
-echo -e '#!/bin/bash\n/usr/bin/flatpak run org.winehq.Wine $@\n' | sudo tee /usr/local/bin/wine
-echo -e '#!/bin/bash\n/usr/bin/flatpak run --command=winetricks org.winehq.Wine $@\n' | sudo tee /usr/local/bin/winetricks
+echo -e '#!/bin/bash\n/usr/bin/flatpak run org.winehq.Wine $@\n' | sudo tee /usr/local/bin/wine &>/dev/null
+echo -e '#!/bin/bash\n/usr/bin/flatpak run --command=winetricks org.winehq.Wine $@\n' | sudo tee /usr/local/bin/winetricks &>/dev/null
 sudo chmod +x /usr/local/bin/wine /usr/local/bin/winetricks
 
 # Snap (Apps clássicos e editores)
@@ -255,9 +255,43 @@ sudo apt -y remove gnome-sudoku gnome-mahjongg gnome-mines aisleriot
 sudo apt -y upgrade
 sudo snap refresh
 
+# Limpeza de pacotes Flatpak
+
+# autoremove: remove runtimes e extensões sem uso.
+flatpak uninstall --unused -y
+
+# clean / autoclean: não há comando específico, mas dá para limpar temporários e objetos órfãos.
+sudo rm -rf /var/tmp/flatpak-cache-*
+sudo flatpak repair
+flatpak repair --user
+
+# Flatpak: dados de apps que já foram desinstalados
+flatpak uninstall --delete-data
+
+# Limpeza de pacotes Snap
+
+# autoremove: o mais próximo é remover as revisões antigas (desativadas).
+LANG=C snap list --all | awk '/disabled/{print $1, $3}' |
+while read -r nome rev; do
+    sudo snap remove "$nome" --revision="$rev"
+done
+
+# clean: apaga o cache de downloads.
+sudo sh -c 'rm -rf /var/lib/snapd/cache/*'
+
+# autoclean: não há equivalente. Você pode reduzir o acúmulo limitando as revisões guardadas (o mínimo é 2).
+sudo snap set system refresh.retain=2
+
+# apaga todos os snapshots, sem pedir confirmação:
+snap saved | awk '$1 ~ /^[0-9]+$/ {print $1}' | sort -u |
+while read -r id; do
+    sudo snap forget "$id"
+done
+
 # Limpeza de cache
 sudo apt -y autoremove
 sudo apt clean
+sudo apt autoclean
 
 echo -e '\n\n'
 for i in $(seq 5 -1 1) ; do echo -ne "Concluído! O sistema será reiniciado em $i Segundos.\r" ; sleep 1 ; done
