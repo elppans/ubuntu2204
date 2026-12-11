@@ -249,7 +249,8 @@ echo "ui.auto.update.check=false" | tee -a "$HOME"/snap/dbeaver-ce/current/.loca
 echo "Limpando o sistema e atualizando pacotes finais..."
 
 # Remove jogos inúteis instalados por padrão
-sudo apt -y remove gnome-sudoku gnome-mahjongg gnome-mines aisleriot
+sudo apt -y remove gnome-sudoku gnome-mahjongg gnome-mines aisleriot \
+nautilus-extension-gnome-terminal
 
 # Atualização geral
 sudo apt -y upgrade
