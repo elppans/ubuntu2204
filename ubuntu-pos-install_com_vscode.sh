@@ -201,6 +201,10 @@ echo "Aplicando customizações de usuário..."
 git clone https://github.com/elppans/ubuntu_file_templates.git /tmp/ubuntu_file_templates
 cp -a /tmp/ubuntu_file_templates/. "$(xdg-user-dir TEMPLATES)"
 
+# Extensões em python para o Nautilus (Dependência: nautilus-python)
+git clone https://github.com/elppans/nautilus-extensions-py.git /tmp/nautilus-extensions-py
+sudo cp -a /tmp/nautilus-extensions-py/*.py /usr/share/nautilus-python/extensions
+
 # Action Scripts para conversão de imagens
 #git clone https://github.com/elppans/el-images.git /tmp/imagens
 #cd /tmp/imagens
@@ -213,7 +217,9 @@ cp -a /tmp/ubuntu_file_templates/. "$(xdg-user-dir TEMPLATES)"
 # cp -rf /usr/share/actions-for-nautilus-configurator/sample-config.json "$HOME"/.local/share/actions-for-nautilus/config.json
 # cp -rf /usr/share/applications/actions-for-nautilus-configurator.desktop "$HOME"/.local/share/applications
 # echo "NoDisplay=true" >> ~/.local/share/applications/actions-for-nautilus-configurator.desktop
-# nautilus -q
+
+echo "Fechando o nautilus..."
+nautilus -q &>/dev/null
 
 # Ajustes de configurações via dconf
 
